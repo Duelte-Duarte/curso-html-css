@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Curso HTML5 e CSS3 | Do zero ao seu primeiro site</title>
+  <meta name="description" content="Curso online de HTML5 e CSS3 para iniciantes: 12 aulas ao longo de 3 meses, projeto final e certificado.">
+  <meta name="theme-color" content="#070a14">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add('js');try{if(localStorage.tema)document.documentElement.dataset.tema=localStorage.tema}catch(e){}</script>
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <div class="barra" aria-hidden="true"></div>
+  <div class="luz" aria-hidden="true"></div>
+
+  <header class="topo">
+    <a class="marca" href="#inicio"><span>&lt;/&gt;</span> Duelte</a>
+    <nav class="menu" id="menu" aria-label="Principal">
+      <a href="#teste">Experimente</a>
+      <a href="#aulas">Aulas</a>
+      <a href="#certificado">Certificado</a>
+      <a href="#preco">Preço</a>
+      <a href="#duvidas">Dúvidas</a>
+    </nav>
+    <div class="acoes">
+      <button class="icone" id="instalar" type="button" hidden>Instalar app</button>
+      <button class="icone" id="tema" type="button" aria-label="Alternar tema claro e escuro">◐</button>
+      <button class="icone" id="abrirMenu" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">☰</button>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="hero" id="inicio">
+      <canvas id="ceu" aria-hidden="true"></canvas>
+      <div class="hero-texto">
+        <p class="selo"><i></i> Curso online · 12 aulas · 1 por semana</p>
+        <h1>Escreva código.<br><span class="degrade">Veja seu site nascer.</span></h1>
+        <p class="sub">HTML5 e CSS3 do zero, com prática em toda aula. Em 3 meses você termina com um site seu, que abre no celular e no computador.</p>
+        <div class="botoes">
+          <a class="btn cheio ima" href="#preco">Quero minha vaga</a>
+          <a class="btn vazio ima" href="#teste">Testar agora, de graça ↓</a>
+        </div>
+      </div>
+
+      <div class="palco" aria-label="Demonstração: um site sendo construído a partir do código">
+        <div class="janela codigo">
+          <div class="janela-topo"><b></b><b></b><b></b><span>index.html</span></div>
+          <pre><code id="digitando"></code></pre>
+        </div>
+        <div class="janela previa">
+          <div class="janela-topo"><b></b><b></b><b></b><span>seu-site</span></div>
+          <iframe id="previaHero" title="Resultado do código" sandbox tabindex="-1"></iframe>
+        </div>
+      </div>
+    </section>
+
+    <div class="faixa" aria-hidden="true"><div>
+      <span>HTML5</span><span>CSS3</span><span>Semântica</span><span>Formulários</span><span>Box Model</span><span>Flexbox</span><span>Grid</span><span>Responsividade</span><span>Projeto final</span>
+    </div></div>
+
+    <section class="numeros">
+      <div class="revela"><strong data-conta="12">12</strong><span>aulas guiadas</span></div>
+      <div class="revela"><strong data-conta="18">18</strong><span>horas de curso</span></div>
+      <div class="revela"><strong data-conta="3">3</strong><span>meses, no seu ritmo semanal</span></div>
+      <div class="revela"><strong data-conta="1">1</strong><span>site seu, pronto no final</span></div>
+    </section>
+
+    <section class="bloco" id="teste">
+      <p class="olho revela">Experimente antes de comprar</p>
+      <h2 class="revela">Sua primeira aula começa <span class="degrade">agora</span></h2>
+      <p class="lead revela">Mude o texto, a cor ou o código. O resultado aparece na hora.</p>
+      <div class="lab revela">
+        <div class="lab-lado">
+          <div class="abas" role="group" aria-label="Arquivo">
+            <button type="button" class="ativa" data-aba="html" aria-pressed="true">HTML</button>
+            <button type="button" data-aba="css" aria-pressed="false">CSS</button>
+          </div>
+          <textarea id="edHtml" spellcheck="false" aria-label="Editor de HTML"></textarea>
+          <textarea id="edCss" spellcheck="false" aria-label="Editor de CSS" hidden></textarea>
+          <div class="controles">
+            <label>Cor <input type="color" id="cCor" value="#7c5cff"></label>
+            <label>Cantos <input type="range" id="cRaio" min="0" max="40" value="14"></label>
+            <button type="button" id="resetar">Recomeçar</button>
+          </div>
+        </div>
+        <div class="lab-lado">
+          <div class="telas" role="group" aria-label="Tamanho da tela">
+            <button type="button" data-larg="100%" class="ativa" aria-pressed="true">🖥 Computador</button>
+            <button type="button" data-larg="300px" aria-pressed="false">📱 Celular</button>
+          </div>
+          <div class="moldura"><iframe id="previa" title="Prévia do seu código" sandbox></iframe></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="bloco" id="aulas">
+      <p class="olho revela">A jornada</p>
+      <h2 class="revela">12 aulas, do <span class="degrade">primeiro &lt;h1&gt;</span> ao site completo</h2>
+      <ol class="trilha">
+        <li class="revela"><b>01</b><h3>Como a web funciona</h3><p>Internet, sites, navegadores, front-end e back-end.</p></li>
+        <li class="revela"><b>02</b><h3>Estrutura do HTML</h3><p>Seu primeiro arquivo, aberto no navegador.</p></li>
+        <li class="revela"><b>03</b><h3>Tags principais</h3><p>Títulos, parágrafos, destaques e comentários.</p></li>
+        <li class="revela"><b>04</b><h3>Listas, links e imagens</h3><p>Conteúdo de verdade na página.</p></li>
+        <li class="revela"><b>05</b><h3>Semântica e formulários</h3><p>Código organizado, acessível e que recebe dados.</p></li>
+        <li class="revela"><b>06</b><h3>Introdução ao CSS3</h3><p>A página ganha cara própria.</p></li>
+        <li class="revela"><b>07</b><h3>Cores, textos e fontes</h3><p>Tipografia e hierarquia visual.</p></li>
+        <li class="revela"><b>08</b><h3>Box Model</h3><p>Margem, borda e preenchimento sem mistério.</p></li>
+        <li class="revela"><b>09</b><h3>Display e position</h3><p>Onde cada elemento fica, e por quê.</p></li>
+        <li class="revela"><b>10</b><h3>Flexbox e Grid</h3><p>Layouts modernos com poucas linhas.</p></li>
+        <li class="revela"><b>11</b><h3>Responsividade</h3><p>Seu site bonito em qualquer tela.</p></li>
+        <li class="revela"><b>12</b><h3>Projeto final</h3><p>Você monta e apresenta o seu próprio site.</p></li>
+      </ol>
+    </section>
+
+    <section class="bloco">
+      <p class="olho revela">O que vem junto</p>
+      <h2 class="revela">Tudo para sair da teoria</h2>
+      <div class="cartoes">
+        <article class="cartao incl revela"><span>📘</span><h3>Apostila</h3><p>Material em PDF com exemplos para consultar quando quiser.</p></article>
+        <article class="cartao incl revela"><span>🧪</span><h3>Exercícios</h3><p>Prática em cada aula, com correção, para fixar o conteúdo.</p></article>
+        <article class="cartao incl revela"><span>🧩</span><h3>Projeto final</h3><p>Um site pessoal responsivo para começar seu portfólio.</p></article>
+        <article class="cartao incl revela"><span>🎓</span><h3>Certificado</h3><p>Certificado de conclusão de curso livre, com 18 horas.</p></article>
+      </div>
+    </section>
+
+    <section class="bloco" id="certificado">
+      <p class="olho revela">Imagine a chegada</p>
+      <h2 class="revela">Veja o <span class="degrade">seu nome</span> no certificado</h2>
+      <p class="campo-nome revela"><label for="nomeCert">Digite seu nome</label><input id="nomeCert" maxlength="40" autocomplete="name" placeholder="Seu nome"></p>
+      <div class="cert cartao revela">
+        <small>PRÉVIA · SEM VALIDADE</small>
+        <h3>Certificado de Conclusão</h3>
+        <p>Certificamos que</p>
+        <p class="cert-nome" id="certNome">Seu nome aqui</p>
+        <p>concluiu o curso livre <b>HTML e CSS – Fundamentos do Desenvolvimento Web</b>, com carga horária de <b>18 horas</b>.</p>
+        <p class="assina">Duelte Brasil<br><span>Instrutor · Análise e Desenvolvimento de Sistemas</span></p>
+      </div>
+    </section>
+
+    <section class="bloco" id="preco">
+      <p class="olho revela">Investimento</p>
+      <h2 class="revela">Um valor único. <span class="degrade">Sem mensalidade.</span></h2>
+      <div class="compra">
+        <div class="plano revela">
+          <p>Curso completo HTML5 + CSS3</p>
+          <p class="valor"><small>R$</small>300<small>,00</small></p>
+          <ul>
+            <li>12 aulas online de 1h30</li>
+            <li>Apostila e exercícios</li>
+            <li>Projeto final guiado</li>
+            <li>Certificado de conclusão</li>
+          </ul>
+        </div>
+        <form class="inscricao revela" id="form">
+          <h3>Garanta sua vaga</h3>
+          <label for="nome">Nome</label>
+          <input id="nome" name="nome" autocomplete="name" required>
+          <label for="zap">WhatsApp</label>
+          <input id="zap" name="zap" type="tel" autocomplete="tel" placeholder="(DDD) 9xxxx-xxxx" required>
+          <label for="email">E-mail</label>
+          <input id="email" name="email" type="email" autocomplete="email" required>
+          <button class="btn cheio ima" type="submit">Enviar pelo WhatsApp</button>
+          <p class="nota">Seus dados são usados só para tratar a inscrição. O WhatsApp abre com a mensagem pronta: é só tocar em enviar.</p>
+          <p class="nota" id="status" role="status"></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="bloco estreito" id="duvidas">
+      <h2 class="revela">Perguntas frequentes</h2>
+      <details class="revela"><summary>Preciso ter experiência?</summary><p>Não. O curso começa do zero e avança passo a passo.</p></details>
+      <details class="revela"><summary>Do que eu preciso para estudar?</summary><p>Um computador com internet, um navegador e um editor de código gratuito, como o VS Code.</p></details>
+      <details class="revela"><summary>Quanto tempo dura?</summary><p>3 meses: 12 aulas de 1h30, uma por semana, 18 horas no total.</p></details>
+      <details class="revela"><summary>Tem certificado?</summary><p>Sim, certificado de conclusão de curso livre.</p></details>
+      <details class="revela"><summary>Vou aprender JavaScript?</summary><p>O foco é HTML5 e CSS3. Eles são a base para estudar JavaScript depois.</p></details>
+    </section>
+
+    <section class="final">
+      <h2 class="revela">Seu primeiro site está a <span class="degrade">12 aulas</span> de você.</h2>
+      <a class="btn cheio ima revela" href="#preco">Começar agora</a>
+    </section>
+  </main>
+
+  <footer>© 2026 · Duelte · Curso HTML5 e CSS3</footer>
+
+  <a class="zap" href="https://wa.me/5561982113281?text=Ol%C3%A1!%20Quero%20saber%20sobre%20o%20curso%20de%20HTML%20e%20CSS." target="_blank" rel="noopener" aria-label="Falar no WhatsApp">💬</a>
+
+  <script src="app.js"></script>
+</body>
+</html>
