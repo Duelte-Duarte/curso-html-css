@@ -81,7 +81,7 @@ onAuthStateChanged(auth, async (usuario) => {
   if (!usuario) {
     feitas = new Set(); videos = {}; certificado = ''; videoMostrado = null;
     document.body.classList.remove('temDiploma');
-    $('#dipNome').textContent = '';
+    $('#dipNome').textContent = $('#dipAssinatura').textContent = '';
     $('#video').replaceChildren();
     $('#materiais').replaceChildren();
     telaLogin(recusa);
@@ -102,7 +102,7 @@ onAuthStateChanged(auth, async (usuario) => {
     feitas = new Set((aluno.feitas || []).filter((i) => Number.isInteger(i) && i >= 0 && i < AULAS.length));
     videos = curso.videos || {};
     certificado = /^\d{4}-\d{2}-\d{2}$/.test(aluno.certificado) ? aluno.certificado : '';
-    $('#dipNome').textContent = aluno.nome || '';
+    $('#dipNome').textContent = $('#dipAssinatura').textContent = aluno.nome || '';
     $('#dipData').textContent = certificado.split('-').reverse().join('/');
     atual = primeiraPendente();
     $$('.nomeAluno').forEach((e) => { e.textContent = aluno.nome || 'aluno'; });

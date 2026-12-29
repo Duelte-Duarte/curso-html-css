@@ -71,6 +71,6 @@ body{overflow-x:clip}
   .diploma h1{color:#0e7490;letter-spacing:3px;font-size:30px}
   .diploma p{margin:5mm 0}
   .diploma .nome{font-size:32px;border-bottom:1px solid #333;display:inline-block;min-width:60%}
-  .ass{display:flex;justify-content:space-around;margin-top:18mm}
-  .ass div{border-top:1px solid #333;width:35%;padding-top:6px}
+  .ass{display:flex;justify-content:space-around;align-items:flex-start;margin-top:18mm}
+  .ass div{width:42%}.ass span{display:block;border-bottom:1px solid #333;padding-bottom:6px;margin-bottom:6px}
 }
