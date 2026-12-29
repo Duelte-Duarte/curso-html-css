@@ -1,6 +1,6 @@
 {
-  "name": "Curso HTML5 e CSS3 – Duelte",
-  "short_name": "Curso Web",
+  "name": "Do Zero ao Site – Duelte",
+  "short_name": "Do Zero ao Site",
   "lang": "pt-BR",
   "start_url": "./index.html",
   "scope": "./",
