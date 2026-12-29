@@ -2,7 +2,7 @@ const $ = (s) => document.querySelector(s);
 const $$ = (s) => [...document.querySelectorAll(s)];
 const raiz = document.documentElement;
 const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const WHATSAPP = '5561982113281';
+const WHATSAPP = '5561996080383';
 
 /* Rolagem: barra de progresso e linha da trilha */
 const trilha = $('.trilha');

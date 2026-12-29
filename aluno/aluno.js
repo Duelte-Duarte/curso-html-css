@@ -52,7 +52,7 @@ function desenhar() {
   // Projeto final: só depois das 12 aulas e enquanto o certificado não foi liberado.
   $('#enviarProjeto').hidden = faltam > 0 || !!certificado;
   const mensagem = `Olá! Sou ${$('.nomeAluno').textContent} (${$('#emailAluno').textContent}). Concluí as 12 aulas e estou enviando meu projeto final:`;
-  $('#enviarProjeto').href = 'https://wa.me/5561982113281?text=' + encodeURIComponent(mensagem);
+  $('#enviarProjeto').href = 'https://wa.me/5561996080383?text=' + encodeURIComponent(mensagem);
   $('#baixar').hidden = !certificado;
   document.body.classList.toggle('temDiploma', !!certificado);
 }
