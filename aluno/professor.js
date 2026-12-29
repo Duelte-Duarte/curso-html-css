@@ -33,14 +33,17 @@ const linkYoutube = /(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|s
 
 $('#videos').replaceChildren(...AULAS.map((titulo, i) => {
   const rotulo = criar('label', { textContent: `Aula ${i + 1}: ${titulo}` });
-  rotulo.append(criar('input', { type: 'url', name: String(i + 1), placeholder: 'https://youtu.be/...' }));
+  rotulo.append(criar('input', { type: 'text', inputMode: 'url', name: String(i + 1), placeholder: 'https://youtu.be/...' }));
   return rotulo;
 }));
+
+// Completa o https:// quando o link é colado sem ele.
+const completar = (v) => { const u = v.trim(); return !u || /^[a-z][a-z0-9+.-]*:/i.test(u) ? u : 'https://' + u; };
 
 function linhaMaterial(material = {}) {
   const linha = criar('div', { className: 'material' });
   const nome = criar('input', { placeholder: 'Nome (ex.: Apostila)', value: material.nome || '', maxLength: 80 });
-  const url = criar('input', { type: 'url', placeholder: 'https://...', value: material.url || '' });
+  const url = criar('input', { type: 'text', inputMode: 'url', placeholder: 'https://...', value: material.url || '' });
   const tirar = criar('button', { type: 'button', className: 'btn vazio', textContent: 'Remover' });
   nome.setAttribute('aria-label', 'Nome do material');
   url.setAttribute('aria-label', 'Link do material');
@@ -132,13 +135,14 @@ $('#conteudo').addEventListener('submit', async (e) => {
   e.preventDefault();
   const videos = {}, materiais = [];
   for (const campo of $$('#videos input')) {
-    const url = campo.value.trim();
+    const url = completar(campo.value);
     if (!url) continue;
     if (!linkYoutube.test(url)) { campo.focus(); return avisarConteudo(`Aula ${campo.name}: esse link não parece ser um vídeo do YouTube.`); }
     videos[campo.name] = url;
   }
   for (const linha of $$('#listaMateriais .material')) {
-    const [nome, url] = [...linha.querySelectorAll('input')].map((c) => c.value.trim());
+    const [campoNome, campoUrl] = linha.querySelectorAll('input');
+    const nome = campoNome.value.trim(), url = completar(campoUrl.value);
     if (!nome && !url) continue;
     if (!nome || !url.startsWith('https://')) return avisarConteudo('Cada material precisa de nome e de um link começando com https://');
     materiais.push({ nome, url });
