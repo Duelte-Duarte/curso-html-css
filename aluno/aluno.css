@@ -56,3 +56,7 @@ body{overflow-x:clip}
 #alunos li div{display:grid;gap:2px;min-width:0;overflow-wrap:anywhere;flex:1 1 220px}
 #alunos small{color:var(--suave)}
 #alunos progress{width:100%;accent-color:var(--a)}
+.professor form,.professor section{margin-bottom:18px}
+#videos,#listaMateriais{display:flex;flex-direction:column;gap:12px}
+.material{display:flex;flex-wrap:wrap;gap:8px}
+.material input{flex:1 1 200px;min-width:0}

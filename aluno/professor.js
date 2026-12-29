@@ -5,6 +5,7 @@ import { firebaseConfig } from './firebase-config.js';
 
 // Esta tela não protege nada sozinha: quem decide o que cada conta pode fazer são as regras do Firestore.
 const $ = (s) => document.querySelector(s);
+const $$ = (s) => [...document.querySelectorAll(s)];
 const criar = (tag, props) => Object.assign(document.createElement(tag), props);
 // Nome próprio: o login do professor não se mistura com o da Área do aluno.
 const app = initializeApp(firebaseConfig, 'professor');
@@ -25,6 +26,37 @@ async function criarConta(email, senha) {
   }
 }
 const avisar = (texto) => { $('#retorno').textContent = texto; };
+const avisarConteudo = (texto) => { $('#retornoConteudo').textContent = texto; };
+const AULAS = ['Como a web funciona', 'Estrutura do HTML', 'Tags principais', 'Listas, links e imagens', 'Semântica e formulários', 'Introdução ao CSS3', 'Cores, textos e fontes', 'Box Model', 'Display e position', 'Flexbox e Grid', 'Responsividade', 'Projeto final'];
+// Mesmo formato de link que a Área do aluno sabe exibir.
+const linkYoutube = /(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/))[\w-]{11}/;
+
+$('#videos').replaceChildren(...AULAS.map((titulo, i) => {
+  const rotulo = criar('label', { textContent: `Aula ${i + 1}: ${titulo}` });
+  rotulo.append(criar('input', { type: 'url', name: String(i + 1), placeholder: 'https://youtu.be/...' }));
+  return rotulo;
+}));
+
+function linhaMaterial(material = {}) {
+  const linha = criar('div', { className: 'material' });
+  const nome = criar('input', { placeholder: 'Nome (ex.: Apostila)', value: material.nome || '', maxLength: 80 });
+  const url = criar('input', { type: 'url', placeholder: 'https://...', value: material.url || '' });
+  const tirar = criar('button', { type: 'button', className: 'btn vazio', textContent: 'Remover' });
+  nome.setAttribute('aria-label', 'Nome do material');
+  url.setAttribute('aria-label', 'Link do material');
+  tirar.onclick = () => linha.remove();
+  linha.append(nome, url, tirar);
+  return linha;
+}
+
+async function carregarConteudo() {
+  $('#salvarConteudo').disabled = true; // só salva depois de ler, para não apagar o que já existe
+  const dados = (await getDoc(doc(db, 'curso', 'conteudo'))).data() || {};
+  $$('#videos input').forEach((c) => { c.value = dados.videos?.[c.name] || ''; });
+  $('#listaMateriais').replaceChildren(...(dados.materiais || []).map(linhaMaterial));
+  avisarConteudo('');
+  $('#salvarConteudo').disabled = false;
+}
 
 async function listar() {
   const consulta = await getDocs(collection(db, 'alunos'));
@@ -73,6 +105,7 @@ onAuthStateChanged(auth, async (usuario) => {
       return;
     }
     await listar();
+    await carregarConteudo();
     if (auth.currentUser !== usuario) return;
     $('#senha').value = '';
     $('#login').hidden = true;
@@ -92,6 +125,35 @@ $('#entrar').addEventListener('submit', async (e) => {
 });
 $('#sair').addEventListener('click', () => { avisar(''); signOut(auth); });
 $('#trocar').addEventListener('click', () => signOut(auth));
+
+$('#maisMaterial').addEventListener('click', () => $('#listaMateriais').append(linhaMaterial()));
+
+$('#conteudo').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const videos = {}, materiais = [];
+  for (const campo of $$('#videos input')) {
+    const url = campo.value.trim();
+    if (!url) continue;
+    if (!linkYoutube.test(url)) { campo.focus(); return avisarConteudo(`Aula ${campo.name}: esse link não parece ser um vídeo do YouTube.`); }
+    videos[campo.name] = url;
+  }
+  for (const linha of $$('#listaMateriais .material')) {
+    const [nome, url] = [...linha.querySelectorAll('input')].map((c) => c.value.trim());
+    if (!nome && !url) continue;
+    if (!nome || !url.startsWith('https://')) return avisarConteudo('Cada material precisa de nome e de um link começando com https://');
+    materiais.push({ nome, url });
+  }
+  $('#salvarConteudo').disabled = true;
+  avisarConteudo('Salvando…');
+  try {
+    await setDoc(doc(db, 'curso', 'conteudo'), { videos, materiais });
+    avisarConteudo(`Salvo: ${Object.keys(videos).length} vídeo(s) e ${materiais.length} material(is).`);
+  } catch (erro) {
+    console.error(erro);
+    avisarConteudo('Não foi possível salvar. Confira se as regras novas foram publicadas.');
+  }
+  $('#salvarConteudo').disabled = false;
+});
 
 $('#novo').addEventListener('submit', async (e) => {
   e.preventDefault();

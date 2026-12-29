@@ -32,6 +32,7 @@ service cloud.firestore {
 
     match /curso/conteudo {
       allow get: if admin() || liberado();
+      allow create, update: if admin();
     }
   }
 }

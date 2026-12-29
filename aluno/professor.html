@@ -40,6 +40,18 @@
     </form>
     <p id="retorno" class="aviso" role="status"></p>
 
+    <form id="conteudo" class="caixa">
+      <h2>Vídeos e materiais</h2>
+      <p class="nota">Cole o link do YouTube (não listado) de cada aula. Deixe vazio o que ainda não tiver.</p>
+      <div id="videos"></div>
+      <h3>Materiais</h3>
+      <p class="nota">Links do Google Drive (ou outro), começando com https://</p>
+      <div id="listaMateriais"></div>
+      <button type="button" class="btn vazio" id="maisMaterial">+ Adicionar material</button>
+      <button class="btn cheio" type="submit" id="salvarConteudo" disabled>Salvar vídeos e materiais</button>
+      <p id="retornoConteudo" class="aviso" role="status"></p>
+    </form>
+
     <section class="caixa">
       <h2>Alunos <span id="total"></span></h2>
       <ul id="alunos"></ul>
