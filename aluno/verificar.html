@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Conferir certificado | Duelte</title>
+  <link rel="icon" href="../icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="aluno.css">
+  <script>try{if(localStorage.tema)document.documentElement.dataset.tema=localStorage.tema}catch(e){}</script>
+</head>
+<body>
+  <main class="login">
+    <form id="consulta" class="caixa">
+      <a class="marca" href="../index.html"><span>&lt;/&gt;</span> Duelte</a>
+      <h1>Conferir certificado</h1>
+      <label for="codigo">Código de verificação</label>
+      <input id="codigo" placeholder="DUE-XXXXX-XXXXX" maxlength="20" required>
+      <button class="btn cheio" type="submit">Conferir</button>
+      <p id="resultado" class="aviso" role="status"></p>
+      <ul id="dados"></ul>
+    </form>
+  </main>
+  <script type="module" src="verificar.js"></script>
+</body>
+</html>

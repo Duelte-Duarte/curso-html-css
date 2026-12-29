@@ -69,8 +69,12 @@ body{overflow-x:clip}
   body.temDiploma .diploma{display:block;color:#1f2937;font-family:Georgia,serif;text-align:center}
   .folha{box-sizing:border-box;height:188mm;padding:14mm;border:4px double #0e7490;break-inside:avoid}
   .diploma h1{color:#0e7490;letter-spacing:3px;font-size:30px}
-  .diploma p{margin:5mm 0}
+  .diploma p{margin:3.5mm 0}
   .diploma .nome{font-size:32px;border-bottom:1px solid #333;display:inline-block;min-width:60%}
-  .ass{display:flex;justify-content:space-around;align-items:flex-start;margin-top:18mm}
+  .diploma .codigo{font-size:12px;margin:8mm 0 0}
+  .ass{display:flex;justify-content:space-around;align-items:flex-start;margin-top:12mm}
   .ass div{width:42%}.ass span{display:block;border-bottom:1px solid #333;padding-bottom:6px;margin-bottom:6px}
 }
+.certForm{display:flex;flex-wrap:wrap;gap:8px;width:100%}
+.certForm label{flex:1 1 180px}
+#dados{list-style:none;overflow-wrap:anywhere}

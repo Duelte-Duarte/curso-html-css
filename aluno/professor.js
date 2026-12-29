@@ -1,6 +1,6 @@
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js';
 import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, setPersistence, inMemoryPersistence, signOut } from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js';
-import { getFirestore, doc, getDoc, getDocs, setDoc, updateDoc, collection } from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js';
+import { getFirestore, doc, getDoc, getDocs, setDoc, updateDoc, collection, writeBatch } from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js';
 import { firebaseConfig } from './firebase-config.js';
 
 // Esta tela não protege nada sozinha: quem decide o que cada conta pode fazer são as regras do Firestore.
@@ -61,6 +61,13 @@ async function carregarConteudo() {
   $('#salvarConteudo').disabled = false;
 }
 
+// Letras e números sem os que se confundem (0/O, 1/I).
+function novoCodigo() {
+  const letras = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  const c = [...crypto.getRandomValues(new Uint8Array(10))].map((v) => letras[v % letras.length]).join('');
+  return `DUE-${c.slice(0, 5)}-${c.slice(5)}`;
+}
+
 async function listar() {
   const consulta = await getDocs(collection(db, 'alunos'));
   if (!auth.currentUser) return;
@@ -90,18 +97,41 @@ async function listar() {
     li.append(dados, botao);
     // Certificado: só com as 12 aulas, e depois de você conferir o projeto final.
     if (n === 12 || a.certificado) {
+      const nome = a.nome || a.email;
+      const inicio = criar('input', { type: 'date', value: a.inicio || '' });
+      const cidade = criar('input', { value: a.cidade || localStorage.cidadeCertificado || '', placeholder: 'Ex.: Brasília - DF', maxLength: 60 });
+      if (!a.certificado) {
+        const campos = criar('p', { className: 'certForm' });
+        const r1 = criar('label', { textContent: 'Início do curso' }), r2 = criar('label', { textContent: 'Cidade' });
+        r1.append(inicio); r2.append(cidade); campos.append(r1, r2); li.append(campos);
+      }
       const cert = criar('button', { type: 'button', className: a.certificado ? 'btn vazio' : 'btn cheio', textContent: a.certificado ? 'Cancelar certificado' : 'Liberar certificado' });
       cert.onclick = async () => {
-        const nome = a.nome || a.email;
+        const hoje = new Date(), dois = (v) => String(v).padStart(2, '0');
+        const data = `${hoje.getFullYear()}-${dois(hoje.getMonth() + 1)}-${dois(hoje.getDate())}`;
+        const local = cidade.value.trim();
+        if (!a.certificado) {
+          if (!inicio.value || inicio.value > data) return avisar('Informe a data de início do curso (até hoje).');
+          if (!local) return avisar('Informe a cidade.');
+        }
         if (!confirm(a.certificado ? `Cancelar o certificado de ${nome}?` : `Liberar o certificado com o nome "${nome}"?`)) return;
         cert.disabled = true;
-        const hoje = new Date(), dois = (v) => String(v).padStart(2, '0');
-        const data = a.certificado ? '' : `${hoje.getFullYear()}-${dois(hoje.getMonth() + 1)}-${dois(hoje.getDate())}`;
         try {
-          await updateDoc(doc(db, 'alunos', a.email), { certificado: data });
-          avisar(`${nome}: certificado ${data ? 'liberado. Ele aparece no Perfil do aluno' : 'cancelado'}.`);
+          const lote = writeBatch(db), aluno = doc(db, 'alunos', a.email);
+          if (a.certificado) {
+            lote.update(aluno, { certificado: '', codigo: '' });
+            if (a.codigo) lote.delete(doc(db, 'certificados', a.codigo));
+          } else {
+            const codigo = novoCodigo();
+            // Cópia pública, sem e-mail: é o que a página de conferência mostra.
+            lote.set(doc(db, 'certificados', codigo), { nome, inicio: inicio.value, data, cidade: local });
+            lote.update(aluno, { certificado: data, codigo, inicio: inicio.value, cidade: local });
+            localStorage.cidadeCertificado = local;
+          }
+          await lote.commit();
+          avisar(`${nome}: certificado ${a.certificado ? 'cancelado' : 'liberado. Ele aparece no Perfil do aluno'}.`);
           await listar();
-        } catch (erro) { console.error(erro); avisar('Não foi possível salvar.'); cert.disabled = false; }
+        } catch (erro) { console.error(erro); avisar('Não foi possível salvar. Confira se as regras novas foram publicadas.'); cert.disabled = false; }
       };
       li.append(cert);
     }

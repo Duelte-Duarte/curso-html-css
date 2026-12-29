@@ -108,7 +108,12 @@ onAuthStateChanged(auth, async (usuario) => {
     videos = curso.videos || {};
     certificado = /^\d{4}-\d{2}-\d{2}$/.test(aluno.certificado) ? aluno.certificado : '';
     $('#dipNome').textContent = $('#dipAssinatura').textContent = aluno.nome || '';
-    $('#dipData').textContent = certificado.split('-').reverse().join('/');
+    if (certificado) {
+      const br = (d) => d.split('-').reverse().join('/'), conferir = new URL('verificar.html', location.href);
+      $('#dipPeriodo').textContent = aluno.inicio ? `Período: ${br(aluno.inicio)} a ${br(certificado)}` : `Concluído em ${br(certificado)}`;
+      $('#dipLocal').textContent = aluno.cidade ? `${aluno.cidade}, ${new Date(certificado + 'T12:00:00').toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' })}` : '';
+      $('#dipCodigo').textContent = aluno.codigo ? `Código de verificação: ${aluno.codigo} · Confira em ${conferir.host}${conferir.pathname}` : '';
+    }
     atual = primeiraPendente();
     $$('.nomeAluno').forEach((e) => { e.textContent = aluno.nome || 'aluno'; });
     $('#emailAluno').textContent = usuario.email;

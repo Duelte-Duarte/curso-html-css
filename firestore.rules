@@ -30,6 +30,12 @@ service cloud.firestore {
         && request.resource.data.feitas.size() <= 12;
     }
 
+    // Conferência pública: só quem tem o código consulta; ninguém consegue listar.
+    match /certificados/{codigo} {
+      allow get: if true;
+      allow create, update, delete: if admin();
+    }
+
     match /curso/conteudo {
       allow get: if admin() || liberado();
       allow create, update: if admin();
