@@ -1,24 +1,39 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
+    // Administrador: documento admins/{UID}, criado somente pelo console.
+    function admin() {
+      return request.auth != null
+        && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+    // O e-mail precisa ter sido confirmado, para ninguém se passar por um aluno.
+    function dono(email) {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email == email;
+    }
     function liberado() {
       return request.auth != null
-        && get(/databases/$(database)/documents/alunos/$(request.auth.uid)).data.liberado == true;
+        && request.auth.token.email_verified == true
+        && get(/databases/$(database)/documents/alunos/$(request.auth.token.email)).data.liberado == true;
     }
 
-    // Cada aluno lê só o próprio cadastro e altera somente o progresso.
-    // Criar, apagar e liberar alunos é feito por você no console.
-    match /alunos/{uid} {
+    match /admins/{uid} {
       allow get: if request.auth != null && request.auth.uid == uid;
-      allow update: if liberado() && request.auth.uid == uid
+    }
+
+    match /alunos/{email} {
+      allow get: if admin() || dono(email);
+      allow list, create, update, delete: if admin();
+      // O aluno altera somente o próprio progresso.
+      allow update: if dono(email) && liberado()
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['feitas'])
         && request.resource.data.feitas is list
         && request.resource.data.feitas.size() <= 12;
     }
 
-    // Links de vídeos e materiais: só alunos liberados.
     match /curso/conteudo {
-      allow get: if liberado();
+      allow get: if admin() || liberado();
     }
   }
 }

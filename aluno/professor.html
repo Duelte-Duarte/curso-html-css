@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Painel do professor | Duelte</title>
+  <link rel="icon" href="../icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="aluno.css">
+  <script>try{if(localStorage.tema)document.documentElement.dataset.tema=localStorage.tema}catch(e){}</script>
+</head>
+<body>
+  <main id="login" class="login">
+    <form id="entrar" class="caixa">
+      <a class="marca" href="../index.html"><span>&lt;/&gt;</span> Duelte</a>
+      <h1>Professor</h1>
+      <label for="email">E-mail</label>
+      <input id="email" type="email" autocomplete="username" required>
+      <label for="senha">Senha</label>
+      <input id="senha" type="password" autocomplete="current-password" required>
+      <button class="btn cheio" type="submit" id="botaoEntrar" disabled>Entrar</button>
+      <p id="aviso" class="aviso" role="status">Carregando…</p>
+      <button type="button" class="link" id="trocar" hidden>Sair desta conta</button>
+    </form>
+  </main>
+
+  <main id="painel" class="professor" hidden>
+    <header>
+      <h1>Painel do professor</h1>
+      <button type="button" class="btn vazio" id="sair">Sair</button>
+    </header>
+
+    <form id="novo" class="caixa">
+      <h2>Liberar aluno</h2>
+      <label>Nome <input id="nomeAluno" maxlength="60" required></label>
+      <label>E-mail <input id="emailAluno" type="email" required></label>
+      <button class="btn cheio" type="submit">Liberar</button>
+    </form>
+    <p id="retorno" class="aviso" role="status"></p>
+
+    <section class="caixa">
+      <h2>Alunos <span id="total"></span></h2>
+      <ul id="alunos"></ul>
+    </section>
+  </main>
+  <script type="module" src="professor.js"></script>
+</body>
+</html>
