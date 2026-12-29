@@ -13,7 +13,7 @@ const auth = getAuth(app);
 const db = getFirestore(app);
 auth.languageCode = 'pt-BR';
 
-let feitas = new Set(), videos = {}, atual = 0, videoMostrado = null, sessao = 0;
+let feitas = new Set(), videos = {}, certificado = '', atual = 0, videoMostrado = null, sessao = 0;
 const primeiraPendente = () => Math.max(0, AULAS.findIndex((_, i) => !feitas.has(i)));
 
 // Aceita links comuns do YouTube (watch, youtu.be, embed, shorts, live).
@@ -45,7 +45,11 @@ function desenhar() {
     return li;
   }));
   $('#faltam').replaceChildren(...AULAS.filter((_, i) => !feitas.has(i)).map((t) => criar('li', { textContent: t })));
-  $('#certificado').textContent = faltam ? '🔒 Certificado liberado ao concluir as 12 aulas.' : '🎓 Curso concluído! Peça seu certificado ao instrutor.';
+  $('#certificado').textContent = certificado ? '🎓 Seu certificado está liberado! Toque em Baixar e escolha "Salvar como PDF".'
+    : faltam ? '🔒 Certificado: conclua as 12 aulas e entregue o projeto final.'
+    : '🎓 Curso concluído! Envie o projeto final ao instrutor para liberar o certificado.';
+  $('#baixar').hidden = !certificado;
+  document.body.classList.toggle('temDiploma', !!certificado);
 }
 
 function listarMateriais(lista) {
@@ -75,7 +79,9 @@ let recusa = '';
 onAuthStateChanged(auth, async (usuario) => {
   const esta = ++sessao; // ignora respostas de uma sessão que já acabou
   if (!usuario) {
-    feitas = new Set(); videos = {}; videoMostrado = null;
+    feitas = new Set(); videos = {}; certificado = ''; videoMostrado = null;
+    document.body.classList.remove('temDiploma');
+    $('#dipNome').textContent = '';
     $('#video').replaceChildren();
     $('#materiais').replaceChildren();
     telaLogin(recusa);
@@ -95,6 +101,9 @@ onAuthStateChanged(auth, async (usuario) => {
     const aluno = cadastro.data(), curso = conteudo.data() || {};
     feitas = new Set((aluno.feitas || []).filter((i) => Number.isInteger(i) && i >= 0 && i < AULAS.length));
     videos = curso.videos || {};
+    certificado = /^\d{4}-\d{2}-\d{2}$/.test(aluno.certificado) ? aluno.certificado : '';
+    $('#dipNome').textContent = aluno.nome || '';
+    $('#dipData').textContent = certificado.split('-').reverse().join('/');
     atual = primeiraPendente();
     $$('.nomeAluno').forEach((e) => { e.textContent = aluno.nome || 'aluno'; });
     $('#emailAluno').textContent = usuario.email;
@@ -148,6 +157,7 @@ $('#concluir').addEventListener('click', async () => {
     $('#erroPainel').textContent = 'Não foi possível salvar o progresso. Tente novamente.';
   }
 });
+$('#baixar').addEventListener('click', () => window.print());
 $('#sair').addEventListener('click', () => signOut(auth));
 $$('[data-tela]').forEach((b) => b.addEventListener('click', () => abrir(b.dataset.tela)));
 $('#continuar').addEventListener('click', () => { atual = primeiraPendente(); desenhar(); abrir('aulas'); });

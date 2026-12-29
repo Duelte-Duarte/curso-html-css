@@ -60,3 +60,17 @@ body{overflow-x:clip}
 #videos,#listaMateriais{display:flex;flex-direction:column;gap:12px}
 .material{display:flex;flex-wrap:wrap;gap:8px}
 .material input{flex:1 1 200px;min-width:0}
+.diploma{display:none}
+@media print{
+  @page{size:A4 landscape;margin:8mm}
+  body.temDiploma{background:#fff!important;margin:0}
+  body.temDiploma::before,body.temDiploma::after{display:none}
+  body.temDiploma>*:not(.diploma){display:none!important}
+  body.temDiploma .diploma{display:block;color:#1f2937;font-family:Georgia,serif;text-align:center}
+  .folha{box-sizing:border-box;height:188mm;padding:14mm;border:4px double #0e7490;break-inside:avoid}
+  .diploma h1{color:#0e7490;letter-spacing:3px;font-size:30px}
+  .diploma p{margin:5mm 0}
+  .diploma .nome{font-size:32px;border-bottom:1px solid #333;display:inline-block;min-width:60%}
+  .ass{display:flex;justify-content:space-around;margin-top:18mm}
+  .ass div{border-top:1px solid #333;width:35%;padding-top:6px}
+}

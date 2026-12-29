@@ -88,6 +88,23 @@ async function listar() {
       } catch (erro) { console.error(erro); avisar('Não foi possível salvar.'); botao.disabled = false; }
     };
     li.append(dados, botao);
+    // Certificado: só com as 12 aulas, e depois de você conferir o projeto final.
+    if (n === 12 || a.certificado) {
+      const cert = criar('button', { type: 'button', className: a.certificado ? 'btn vazio' : 'btn cheio', textContent: a.certificado ? 'Cancelar certificado' : 'Liberar certificado' });
+      cert.onclick = async () => {
+        const nome = a.nome || a.email;
+        if (!confirm(a.certificado ? `Cancelar o certificado de ${nome}?` : `Liberar o certificado com o nome "${nome}"?`)) return;
+        cert.disabled = true;
+        const hoje = new Date(), dois = (v) => String(v).padStart(2, '0');
+        const data = a.certificado ? '' : `${hoje.getFullYear()}-${dois(hoje.getMonth() + 1)}-${dois(hoje.getDate())}`;
+        try {
+          await updateDoc(doc(db, 'alunos', a.email), { certificado: data });
+          avisar(`${nome}: certificado ${data ? 'liberado. Ele aparece no Perfil do aluno' : 'cancelado'}.`);
+          await listar();
+        } catch (erro) { console.error(erro); avisar('Não foi possível salvar.'); cert.disabled = false; }
+      };
+      li.append(cert);
+    }
     return li;
   }) : [criar('li', { textContent: 'Nenhum aluno liberado ainda.' })]));
 }
