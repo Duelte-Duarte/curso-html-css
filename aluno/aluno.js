@@ -1,5 +1,5 @@
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js';
-import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, sendEmailVerification, sendPasswordResetEmail, signOut } from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js';
+import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, sendPasswordResetEmail, signOut } from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js';
 import { getFirestore, doc, getDoc, updateDoc } from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js';
 import { firebaseConfig } from './firebase-config.js';
 
@@ -68,7 +68,6 @@ function telaLogin(mensagem) {
   $('#login').hidden = false;
   $('#botaoEntrar').disabled = false;
   $('#esqueci').disabled = false;
-  $('#primeiro').disabled = false;
   if (mensagem !== undefined) $('#aviso').textContent = mensagem;
 }
 
@@ -85,12 +84,6 @@ onAuthStateChanged(auth, async (usuario) => {
   }
   $('#aviso').textContent = 'Abrindo seu painel…';
   try {
-    if (!usuario.emailVerified) {
-      recusa = 'Confirme seu e-mail pelo link que enviamos (veja o spam) e depois toque em Entrar.';
-      try { await sendEmailVerification(usuario); }
-      catch (erro) { console.error(erro); }
-      return signOut(auth);
-    }
     const cadastro = await getDoc(doc(db, 'alunos', usuario.email));
     if (esta !== sessao) return;
     if (!cadastro.exists() || cadastro.data().liberado !== true) {
@@ -132,24 +125,6 @@ $('#entrar').addEventListener('submit', async (e) => {
       : 'E-mail ou senha incorretos.';
   }
   $('#botaoEntrar').disabled = false;
-});
-
-$('#primeiro').addEventListener('click', async () => {
-  const email = $('#email'), senha = $('#senha');
-  if (!email.value.trim() || !email.checkValidity() || senha.value.length < 8) {
-    $('#aviso').textContent = 'Primeiro acesso: digite seu e-mail e crie uma senha com pelo menos 8 caracteres.';
-    return;
-  }
-  $('#primeiro').disabled = true;
-  $('#aviso').textContent = 'Criando seu acesso…';
-  try {
-    await createUserWithEmailAndPassword(auth, email.value.trim(), senha.value); // segue em onAuthStateChanged
-  } catch (erro) {
-    $('#aviso').textContent = erro.code === 'auth/email-already-in-use' ? 'Este e-mail já tem acesso. Toque em Entrar ou em Recuperar minha senha.'
-      : erro.code === 'auth/network-request-failed' ? 'Sem conexão com a internet.'
-      : 'Não foi possível criar o acesso. Fale com o instrutor.';
-  }
-  $('#primeiro').disabled = false;
 });
 
 $('#esqueci').addEventListener('click', async () => {
