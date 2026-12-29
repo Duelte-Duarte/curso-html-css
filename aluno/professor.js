@@ -6,7 +6,8 @@ import { firebaseConfig } from './firebase-config.js';
 // Esta tela não protege nada sozinha: quem decide o que cada conta pode fazer são as regras do Firestore.
 const $ = (s) => document.querySelector(s);
 const criar = (tag, props) => Object.assign(document.createElement(tag), props);
-const app = initializeApp(firebaseConfig);
+// Nome próprio: o login do professor não se mistura com o da Área do aluno.
+const app = initializeApp(firebaseConfig, 'professor');
 const auth = getAuth(app);
 const db = getFirestore(app);
 // Segunda conexão: cria a conta do aluno sem tirar o professor da sessão dele.
@@ -78,6 +79,7 @@ onAuthStateChanged(auth, async (usuario) => {
     $('#painel').hidden = false;
   } catch (erro) {
     console.error(erro);
+    if (auth.currentUser !== usuario) return;
     $('#aviso').textContent = 'Não foi possível abrir o painel. Confira se as regras novas foram publicadas.';
   }
 });
