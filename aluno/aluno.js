@@ -48,6 +48,11 @@ function desenhar() {
   $('#certificado').textContent = certificado ? '🎓 Seu certificado está liberado! Toque em Baixar e escolha "Salvar como PDF".'
     : faltam ? '🔒 Certificado: conclua as 12 aulas e entregue o projeto final.'
     : '🎓 Curso concluído! Envie o projeto final ao instrutor para liberar o certificado.';
+  $('#tituloFaltam').hidden = !faltam;
+  // Projeto final: só depois das 12 aulas e enquanto o certificado não foi liberado.
+  $('#enviarProjeto').hidden = faltam > 0 || !!certificado;
+  const mensagem = `Olá! Sou ${$('.nomeAluno').textContent} (${$('#emailAluno').textContent}). Concluí as 12 aulas e estou enviando meu projeto final:`;
+  $('#enviarProjeto').href = 'https://wa.me/5561982113281?text=' + encodeURIComponent(mensagem);
   $('#baixar').hidden = !certificado;
   document.body.classList.toggle('temDiploma', !!certificado);
 }
