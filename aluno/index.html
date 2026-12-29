@@ -4,24 +4,25 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
-  <title>Área do aluno (demonstração) | Duelte</title>
+  <title>Área do aluno | Duelte</title>
   <link rel="icon" href="../icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../styles.css">
   <link rel="stylesheet" href="aluno.css">
   <script>try{if(localStorage.tema)document.documentElement.dataset.tema=localStorage.tema}catch(e){}</script>
 </head>
 <body>
-  <p class="demo">Demonstração com dados fictícios. Ainda não há login real nem material pago aqui.</p>
-
   <main id="login" class="login">
     <form id="entrar" class="caixa">
       <a class="marca" href="../index.html"><span>&lt;/&gt;</span> Duelte</a>
       <h1>Área do aluno</h1>
       <label for="email">E-mail</label>
-      <input id="email" type="email" value="aluno@exemplo.com" readonly>
+      <input id="email" type="email" autocomplete="username" required>
       <label for="senha">Senha</label>
-      <input id="senha" type="password" value="demonstracao" readonly autocomplete="off">
-      <button class="btn cheio" type="submit">Entrar na demonstração</button>
+      <input id="senha" type="password" autocomplete="current-password" required>
+      <button class="btn cheio" type="submit" id="botaoEntrar" disabled>Entrar</button>
+      <button type="button" class="link" id="esqueci" disabled>Criar ou recuperar minha senha</button>
+      <p id="aviso" class="aviso" role="status">Carregando…</p>
+      <p class="nota">Acesso liberado após a confirmação do pagamento. Guardamos seu nome, e-mail e progresso apenas para o curso.</p>
       <a class="voltar" href="../index.html">← Voltar ao site</a>
     </form>
   </main>
@@ -39,8 +40,9 @@
     </aside>
 
     <main>
+      <p id="erroPainel" class="aviso" role="alert"></p>
       <section data-secao="inicio">
-        <h1>Olá, Aluno Exemplo 👋</h1>
+        <h1>Olá, <span class="nomeAluno"></span> 👋</h1>
         <div class="grade">
           <div class="caixa centro">
             <div class="anel"><strong class="pct"></strong></div>
@@ -58,7 +60,7 @@
         <h1>Aulas</h1>
         <div class="sala">
           <div class="caixa">
-            <div class="video"><span>▶</span><p>Aqui entra a videoaula</p></div>
+            <div class="video" id="video"></div>
             <h2 id="tituloAula"></h2>
             <button type="button" class="btn cheio" id="concluir"></button>
           </div>
@@ -69,24 +71,22 @@
       <section data-secao="materiais">
         <h1>Materiais</h1>
         <ul id="materiais" class="caixa"></ul>
-        <p class="nota">Os arquivos de verdade serão liberados só com o login real.</p>
       </section>
 
       <section data-secao="perfil">
         <h1>Meu perfil</h1>
         <div class="caixa">
-          <h2>Aluno Exemplo</h2>
-          <p>aluno@exemplo.com · Turma de demonstração</p>
+          <h2 class="nomeAluno"></h2>
+          <p id="emailAluno"></p>
           <div class="trilho"><i></i></div>
           <p class="resumo"></p>
           <h3>Falta fazer</h3>
           <ul id="faltam"></ul>
           <p id="certificado"></p>
-          <button type="button" class="btn vazio" id="zerar">Reiniciar demonstração</button>
         </div>
       </section>
     </main>
   </div>
-  <script src="aluno.js"></script>
+  <script type="module" src="aluno.js"></script>
 </body>
 </html>

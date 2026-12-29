@@ -1,0 +1,24 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function liberado() {
+      return request.auth != null
+        && get(/databases/$(database)/documents/alunos/$(request.auth.uid)).data.liberado == true;
+    }
+
+    // Cada aluno lê só o próprio cadastro e altera somente o progresso.
+    // Criar, apagar e liberar alunos é feito por você no console.
+    match /alunos/{uid} {
+      allow get: if request.auth != null && request.auth.uid == uid;
+      allow update: if liberado() && request.auth.uid == uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['feitas'])
+        && request.resource.data.feitas is list
+        && request.resource.data.feitas.size() <= 12;
+    }
+
+    // Links de vídeos e materiais: só alunos liberados.
+    match /curso/conteudo {
+      allow get: if liberado();
+    }
+  }
+}
